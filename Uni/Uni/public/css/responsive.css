@@ -1,0 +1,16 @@
+/* Media queries for tablet and mobile */
+@media (max-width: 760px) {
+  .header-actions {
+    gap: 4px;
+  }
+
+  .notification-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .account-button {
+    min-width: 0;
+    font-size: 15px;
+  }
+}

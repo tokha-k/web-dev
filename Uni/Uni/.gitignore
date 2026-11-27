@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+*.log
+todo 
+
+# Local settings and uploads
+.env
+public/images/clubs/*
+!public/images/clubs/.gitkeep

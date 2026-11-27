@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Club Details | Coventry University Kazakhstan</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Existing website styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/club-details.css">
+</head>
+
+<body>
+
+    <!-- University Header -->
+    <header class="site-header">
+
+        <div class="topbar">
+
+            <a class="brand" href="clubs.html">
+                <img
+                    class="brand-mark"
+                    src="../images/logo/coventry-logo.png"
+                    alt="Coventry University Kazakhstan">
+
+                <span>
+                    Coventry University<br>
+                    <strong>Kazakhstan</strong>
+                </span>
+            </a>
+
+            <div class="header-search">
+                Search for a club
+            </div>
+
+            <a class="account-button" href="clubs.html">
+                Sign in
+            </a>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Primary navigation">
+
+            <a class="nav-link" href="clubs.html#clubs">Clubs info</a>
+            <a class="nav-link" href="clubs.html#categories">Categories</a>
+            <a class="nav-link" href="clubs.html#events">Upcoming events</a>
+            <a class="nav-link" href="clubs.html#announcements">Announcements</a>
+            <a class="nav-link support" href="clubs.html#support">Support</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Club Details -->
+    <main class="club-details-page">
+
+        <div class="section">
+
+            <!-- Return to the club directory -->
+            <a class="back-link" href="clubs.html#clubs">
+                &larr; Back to clubs
+            </a>
+
+            <!-- Club heading -->
+            <div class="club-heading">
+
+                <p class="category-label" id="clubCategory">
+                    Club category
+                </p>
+
+                <h1 id="clubName">
+                    Club name
+                </h1>
+
+            </div>
+
+
+            <!-- Club information -->
+            <div class="club-overview">
+
+                <!-- Club Leader -->
+                <aside class="club-leader">
+
+                    <h2>Head of the club</h2>
+
+                    <div class="leader-photo-frame">
+
+                        <img
+                            id="leaderPhoto"
+                            src=""
+                            alt="Club leader"
+                            hidden>
+
+                        <div
+                            class="leader-photo-placeholder"
+                            id="leaderPhotoPlaceholder">
+                            Profile photo
+                        </div>
+
+                    </div>
+
+                    <p id="leaderName">
+                        Leader information coming soon.
+                    </p>
+
+                </aside>
+
+
+                <!-- Club Description and Activities -->
+                <section class="club-information">
+
+                    <h2>About the club</h2>
+
+                    <p id="clubDescription">
+                        Club description will appear here.
+                    </p>
+
+                    <h3>Activities</h3>
+
+                    <ul id="clubActivities">
+                        <li>Activities coming soon.</li>
+                    </ul>
+
+
+                    <!-- Join Club -->
+                    <button
+                        class="join-button"
+                        id="joinClubButton"
+                        type="button">
+                        Join club
+                    </button>
+
+                    <p
+                        class="placeholder-message"
+                        id="joinMessage"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- Message displayed if the selected club doesn't exist -->
+            <p id="clubNotFound" class="empty-state" hidden>
+                Sorry, we couldn't find this club.
+                <a href="clubs.html#clubs">Return to clubs</a>.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <span>Coventry University Kazakhstan</span>
+
+        <a href="mailto:clubs@coventry.edu.kz">
+            clubs@coventry.edu.kz
+        </a>
+
+        <span>Need help? We are here for you.</span>
+
+    </footer>
+    
+    <script src="../js/club-data.js"></script>
+    <script src="../js/club-details.js"></script>
+
+</body>
+</html>

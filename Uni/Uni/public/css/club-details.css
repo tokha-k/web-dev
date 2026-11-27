@@ -1,0 +1,212 @@
+
+/* =====================================
+   CLUB DETAILS PAGE
+===================================== */
+
+/* Main page spacing */
+.club-details-page {
+    padding: 30px 0 60px;
+}
+
+/* Back to clubs link */
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--blue);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   CLUB HEADING
+===================================== */
+
+.club-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.club-heading .category-label {
+    margin-bottom: 8px;
+}
+
+.club-heading h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    color: var(--ink);
+}
+
+
+/* =====================================
+   CLUB OVERVIEW
+===================================== */
+
+.club-overview {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+
+/* Club leader section */
+.club-leader h2 {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 26px;
+}
+
+.leader-photo-frame {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 1 / 1.15;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #aec7ff, #e8efff);
+}
+
+#leaderPhoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leader-photo-placeholder {
+    color: #536b9e;
+    font-size: 15px;
+}
+
+#leaderName {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+/* Club description */
+.club-information {
+    padding-top: 4px;
+}
+
+.club-information h2 {
+    margin: 0 0 15px;
+    font-size: 27px;
+}
+
+.club-information h3 {
+    margin: 25px 0 10px;
+    font-size: 19px;
+}
+
+.club-information p,
+.club-information li {
+    color: #515977;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.club-information ul {
+    padding-left: 20px;
+}
+
+
+/* Join Club button */
+.club-information .join-button {
+    width: min(100%, 230px);
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   PHOTOS AND VIDEOS
+===================================== */
+
+.club-media {
+    margin-top: 55px;
+    padding-top: 30px;
+    border-top: 1px solid #e1e6f2;
+}
+
+.club-media h2 {
+    margin: 0 0 22px;
+    font-size: 27px;
+}
+
+.club-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.club-gallery img,
+.club-gallery video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+}
+
+#galleryEmptyState {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+#clubNotFound {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 760px) {
+
+    .club-overview {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .club-leader {
+        max-width: 280px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .club-information {
+        padding-top: 0;
+    }
+
+    .club-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .club-heading h1 {
+        font-size: 30px;
+    }
+
+    .club-gallery {
+        grid-template-columns: 1fr;
+    }
+
+}

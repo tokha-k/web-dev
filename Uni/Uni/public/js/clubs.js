@@ -1,3 +1,46 @@
+/*-- List of available university clubs. Each club has a name, category, description, image and list of activities.
+--*/
+
+const DEFAULT_CLUB_BANNER = '/images/clubs/placeholder-club.svg';
+let clubs = [];
+
+async function loadClubs() {
+  try {
+    const response = await fetch('/clubs');
+    if (!response.ok) throw new Error(`Failed to load clubs: ${response.status}`);
+    clubs = await response.json();
+    console.log("works");
+  } catch (err) {
+    console.error(err);
+  }
+  renderClubs();
+}
+
+async function loadCategories() {
+  try {
+    const response = await fetch('/categories');
+    if (!response.ok) throw new Error(`Failed to load categories: ${response.status}`);
+    const categories = await response.json();
+    categories.forEach((category) => {
+      const button = document.createElement('button');
+      button.className = 'category-tab';
+      button.type = 'button';
+      button.role = 'tab';
+      button.setAttribute('aria-selected', 'false');
+      button.dataset.category = category.name;
+      button.textContent = category.name;
+      dom.categoriesContainer.append(button);
+    });
+    dom.categoryTabs = dom.categoriesContainer.querySelectorAll('.category-tab');
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+loadClubs();
+loadCategories();
+
+/*
 const clubs = [
   {
     name: 'Music Club',
@@ -42,8 +85,12 @@ const clubs = [
     activities: ['Conversation circles', 'Film and culture nights', 'Korean food workshops']
   }
 ];
-
+*/
+/* --Get references to HTML elements used by JavaScript.
+   This allows the script to update the page and respond to user actions.
+--*/
 const dom = typeof document !== 'undefined' ? {
+  categoriesContainer: document.getElementById('categories'),
   categoryTabs: document.querySelectorAll('.category-tab'),
   clearSearch: document.getElementById('clearSearch'),
   clubCount: document.getElementById('clubCount'),
@@ -64,40 +111,45 @@ const dom = typeof document !== 'undefined' ? {
   toast: document.getElementById('toast')
 } : null;
 
+// Store the currently selected category and other interface information.
 let selectedCategory = 'All Clubs';
 let lastFocusedElement;
 let toastTimeout;
 
+// Filter clubs by their selected category and the text entered in the search bar.
 function filterClubs(items, category, searchTerm) {
   const query = searchTerm.trim().toLowerCase();
 
   return items.filter((club) => {
-    const matchesCategory = category === 'All Clubs' || club.category === category;
-    const searchableText = `${club.name} ${club.category} ${club.description}`.toLowerCase();
+    const matchesCategory = category === 'All Clubs' || club.category_name === category;
+    const searchableText = `${club.name} ${club.category_name} ${club.description}`.toLowerCase();
 
     return matchesCategory && searchableText.includes(query);
   });
 }
 
+// Display the clubs that match the current search and category.
 function renderClubs() {
   const visibleClubs = filterClubs(clubs, selectedCategory, dom.searchInput.value);
-
+ // Create a card for each club and display it on the page.
   dom.clubGrid.innerHTML = visibleClubs.map((club) => `
     <article class="club-card">
-      <img src="${club.image}" alt="${club.name} members and activities" loading="lazy">
+      <img src="${club.banner || DEFAULT_CLUB_BANNER}" alt="${club.name} members and activities" loading="lazy">
       <div class="club-card-body">
         <h2>${club.name}</h2>
-        <p class="club-category">${club.category}</p>
+        <p class="club-category">${club.category_name}</p>
         <p class="club-description">${club.description}</p>
-        <button class="details-button" type="button">View Details</button>
+        <button class="details-button" type="button" data-club="${club.name}">View Details</button>
       </div>
     </article>
   `).join('');
   dom.emptyState.hidden = visibleClubs.length !== 0;
-  dom.clubCount.textContent = `${visibleClubs.length} ${visibleClubs.length === 1 ? 'club' : 'clubs'} shown`;
+  dom.clubCount.textContent = `${visibleClubs.length} 
+  ${visibleClubs.length === 1 ? 'club' : 'clubs'} shown`;
   dom.clearSearch.hidden = !dom.searchInput.value;
 }
 
+// Change the selected category and update the active tab.
 function setActiveCategory(categoryTab) {
   selectedCategory = categoryTab.dataset.category;
 
@@ -110,22 +162,31 @@ function setActiveCategory(categoryTab) {
 
   renderClubs();
 }
-
+// Open a modal window with more information about the selected club.
 function openModal(club) {
+  // Remember which element was selected before opening the modal.
   lastFocusedElement = document.activeElement;
-  dom.modalImage.src = club.image;
+
+   // Fill the modal with information about the selected club.
+  dom.modalImage.src = club.banner || DEFAULT_CLUB_BANNER;
   dom.modalImage.alt = `${club.name} members and activities`;
-  dom.modalCategory.textContent = club.category;
+  dom.modalCategory.textContent = club.category_name;
   dom.modalTitle.textContent = club.name;
   dom.modalDescription.textContent = club.description;
-  dom.modalActivities.innerHTML = club.activities.map((activity) => `<li>${activity}</li>`).join('');
+  const activities = Array.isArray(club.activities) ? club.activities : [];
+  dom.modalActivities.innerHTML = activities.length > 0
+    ? activities.map((activity) => `<li>${activity}</li>`).join('')
+    : '<li>Activities coming soon.</li>';
+  // Reset the registration message and display the modal.
   dom.joinMessage.textContent = '';
   dom.clubModal.classList.add('open');
   dom.clubModal.setAttribute('aria-hidden', 'false');
+  // Prevent scrolling behind the modal and move focus to its close button.
   document.body.style.overflow = 'hidden';
   dom.modalClose.focus();
 }
 
+// Close the club details modal and return focus to the previous element.
 function closeModal() {
   dom.clubModal.classList.remove('open');
   dom.clubModal.setAttribute('aria-hidden', 'true');
@@ -135,17 +196,19 @@ function closeModal() {
     lastFocusedElement.focus();
   }
 }
-
+// Display a temporary notification message on the page.
 function showToast(message) {
   dom.toast.textContent = message;
   dom.toast.classList.add('show');
+
+  // Remove the notification automatically after a short delay.
   window.clearTimeout(toastTimeout);
   toastTimeout = window.setTimeout(() => {
     dom.toast.classList.remove('show');
   }, 2800);
 }
 
-function handleCategoryKeydown(event) {
+function handleCategoryKeydown(event, tab = event.currentTarget) {
   const navigationKeys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
   if (!navigationKeys.includes(event.key)) {
@@ -155,9 +218,9 @@ function handleCategoryKeydown(event) {
   event.preventDefault();
 
   const tabs = Array.from(dom.categoryTabs);
-  const currentIndex = tabs.indexOf(event.currentTarget);
+  const currentIndex = tabs.indexOf(tab);
   let nextIndex = currentIndex;
-
+//Move to the previous or next tab, or jump to the first or last tab.
   if (event.key === 'ArrowLeft') {
     nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
   } else if (event.key === 'ArrowRight') {
@@ -171,41 +234,63 @@ function handleCategoryKeydown(event) {
   tabs[nextIndex].focus();
   setActiveCategory(tabs[nextIndex]);
 }
-
+// Clear the search field and display all clubs again.
 function clearSearch() {
   dom.searchInput.value = '';
   renderClubs();
   dom.searchInput.focus();
 }
-
+// Close the modal when the user clicks outside its content.
 function handleModalClick(event) {
   if (event.target === dom.clubModal) {
     closeModal();
   }
 }
-
+// Allow users to close the modal by pressing the Escape key.
 function handleDocumentKeydown(event) {
   if (event.key === 'Escape' && dom.clubModal.classList.contains('open')) {
     closeModal();
   }
 }
-
+// Display a placeholder message when a user tries to join a club.
 function showJoinPlaceholder() {
   dom.joinMessage.textContent = 'Club registration is coming soon.';
 }
-
+// Update the active navigation link when the user selects another section.
 function setActiveNavigationLink(activeLink) {
   dom.mainNavLinks.forEach((link) => {
     link.classList.toggle('active', link === activeLink);
   });
 }
 
-function initializeEventListeners() {
-  dom.categoryTabs.forEach((tab) => {
-    tab.addEventListener('click', () => setActiveCategory(tab));
-    tab.addEventListener('keydown', handleCategoryKeydown);
-  });
+function handleClubGridClick(event) {
+  const detailsButton = event.target.closest('.details-button');
 
+  if (!detailsButton) {
+    return;
+  }
+
+  const selectedClub = clubs.find((club) => club.name === detailsButton.dataset.club);
+
+  if (selectedClub) {
+    openModal(selectedClub);
+  } 
+}
+
+// Set up event listeners to handle user interactions across the website.
+function initializeEventListeners() {
+
+   // Handle category selection and keyboard navigation.
+  dom.categoriesContainer.addEventListener('click', (event) => {
+    const tab = event.target.closest('.category-tab');
+    if (tab) setActiveCategory(tab);
+  });
+  dom.categoriesContainer.addEventListener('keydown', (event) => {
+    const tab = event.target.closest('.category-tab');
+    if (tab) handleCategoryKeydown(event, tab);
+  });
+ // Handle search, modal buttons and club registration.
+  dom.clubGrid.addEventListener('click', handleClubGridClick);
   dom.searchInput.addEventListener('input', renderClubs);
   dom.clearSearch.addEventListener('click', clearSearch);
   dom.modalClose.addEventListener('click', closeModal);
@@ -213,24 +298,25 @@ function initializeEventListeners() {
   document.addEventListener('keydown', handleDocumentKeydown);
   dom.joinButton.addEventListener('click', showJoinPlaceholder);
 
+   // Display notification messages for buttons that are not fully implemented yet.
   dom.placeholderButtons.forEach((button) => {
     button.addEventListener('click', () => showToast(button.dataset.placeholder));
   });
-
+ // Update the active navigation link when a section is selected.
   dom.mainNavLinks.forEach((link) => {
     link.addEventListener('click', () => setActiveNavigationLink(link));
   });
 }
-
+// Start the club directory by setting up events and displaying the clubs.
 function initializeClubDirectory() {
   initializeEventListeners();
   renderClubs();
 }
-
+// Export the filtering function so it can also be tested separately.
 if (typeof module !== 'undefined') {
   module.exports = { filterClubs };
 }
-
+// Initialize the website only when the required HTML elements are available.
 if (dom) {
   initializeClubDirectory();
 }
